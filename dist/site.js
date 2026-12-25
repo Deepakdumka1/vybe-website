@@ -47,3 +47,24 @@ for (const button of buttons) {
     document.querySelector('#screen-caption').textContent = screen.caption;
   });
 }
+
+
+// GitHub counts main APK downloads, including repeat downloads and updates.
+async function showDownloadStats() {
+  const stats = document.querySelector('#download-stats');
+  const count = document.querySelector('#download-count');
+  if (!stats || !count) return;
+
+  try {
+    const response = await fetch('/api/downloads', { signal: AbortSignal.timeout(12000) });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Number.isSafeInteger(data.downloads) || data.downloads < 0) return;
+    count.textContent = new Intl.NumberFormat('en-US').format(data.downloads);
+    stats.hidden = false;
+  } catch {
+    // Leave the counter hidden rather than presenting a fabricated count.
+  }
+}
+
+showDownloadStats();

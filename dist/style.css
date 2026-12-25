@@ -126,3 +126,13 @@ h2{font-size:clamp(37px,5vw,64px);font-weight:800;letter-spacing:-.065em;margin-
   html{scroll-behavior:auto}
   .button{transition:none}
 }
+
+
+.download-stats{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);max-width:390px}
+.download-stats[hidden]{display:none}
+.download-total{display:flex;align-items:baseline;gap:7px;font-size:14px;color:var(--muted)}
+.download-total>span{color:var(--accent);font-size:20px}
+.download-total strong{color:var(--text);font-size:26px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.download-note{margin-top:3px;font-size:12px;line-height:1.6;color:var(--muted)}
+.download-note a{text-decoration:underline;text-underline-offset:3px}
+.download-note a:hover{color:var(--accent)}
