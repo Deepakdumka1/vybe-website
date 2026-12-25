@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080a09">
+  <meta name="description" content="How Vybe counts optional installation statistics and GitHub APK downloads.">
+  <title>Installation statistics &amp; privacy — Vybe</title>
+  <link rel="icon" href="assets/vybe.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="/"><img src="assets/vybe.png" alt="" width="35" height="35">Vybe</a><a class="text-link" href="/">Back to home</a></nav></header>
+  <main class="wrap privacy-content">
+    <h1>Installation statistics &amp; privacy</h1>
+    <p>This page describes Vybe's optional installation statistics and the counters on vybe.top. It does not describe unrelated app features or third-party music services.</p>
+    <h2>Your choice</h2>
+    <p>Installation statistics are off until you choose Allow in the app. You can refuse and continue using Vybe. Development and F-Droid builds do not send these statistics. Change your choice in Settings → Privacy → Installation statistics.</p>
+    <h2>What the app sends</h2>
+    <p>After you opt in, the app generates a random 256-bit installation token locally and sends it over HTTPS, with consent version 1, when you open or resume the app. Successful activity updates happen at most once every 24 hours. No name, email, login account, advertising identifier, hardware ID, songs, playlists, or listening history is included.</p>
+    <p>The token stays on that installation, survives normal app updates, and is excluded from Vybe library exports, cloud sync, and Android cloud/device-transfer backups. Reinstalling or clearing app data creates a different installation if you opt in again. Separate app variants can also count separately.</p>
+    <h2>What the server stores</h2>
+    <p>The statistics service stores only a SHA-256 hash of the random token and the server-recorded first and most recent activity timestamps. It does not store the raw token or an IP address in the statistics database. The token is pseudonymous, not a proof of a unique human. Our hosting providers, Vercel and Cloudflare, necessarily process network information such as IP addresses to deliver requests and prevent abuse; their operational processing is separate from this database. Application request-body/header logging is not enabled by this feature.</p>
+    <p>These records remain until you turn statistics off and the deletion request succeeds. No individual installation records or tokens are published. Only aggregate counts and the statistics timestamp are exposed on the website.</p>
+    <h2>Turn off and delete</h2>
+    <p>Turning the switch off immediately stops new activity reports and requests deletion of the server record. If offline or the service is unavailable, the app retains the deletion token locally and retries on a later online launch/resume. Settings shows deletion pending and offers a retry. Keep the app installed until deletion succeeds: uninstalling or clearing app data first can remove the token needed to identify that record. A successful deletion can take about two minutes to disappear from cached website counts.</p>
+    <h2>What the counters mean</h2>
+    <ul>
+      <li><strong>Tracked installations:</strong> distinct opted-in installation tokens currently represented in the statistics database, after successful deletion requests.</li>
+      <li><strong>Active in the last 30 days:</strong> tracked installations that successfully reported activity within a rolling 30-day window.</li>
+      <li><strong>APK downloads:</strong> GitHub's download counts for main Vybe.apk assets across published releases. Updates and repeat downloads are included; companion APKs and checksum files are excluded.</li>
+    </ul>
+    <p>These are not unique people, verified devices, or an exact count of apps currently installed. Uninstalling does not notify the service: an inactive record stops counting as active after 30 days. Devices that do not opt in, never open the tracking-enabled update, or cannot reach the service are not counted. Older installations cannot be counted retrospectively. Requests are validated and rate limited, but public app telemetry is not resistant to all fabricated clients.</p>
+    <h2>Questions</h2>
+    <p>For questions about this feature, <a href="https://github.com/Shubham-Loshali/Vybe/issues">contact the Vybe maintainers on GitHub</a>. Do not post your installation token or other private information in a public issue.</p>
+  </main>
+</body>
+</html>

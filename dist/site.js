@@ -68,3 +68,27 @@ async function showDownloadStats() {
 }
 
 showDownloadStats();
+
+async function showInstallationStats() {
+  const section = document.querySelector('#installation-stats');
+  if (!section) return;
+  try {
+    const response = await fetch('/api/app-stats', { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) return;
+    const data = await response.json();
+    if (!Number.isSafeInteger(data.trackedInstallations) || data.trackedInstallations < 0 ||
+        !Number.isSafeInteger(data.activeInstallations) || data.activeInstallations < 0 ||
+        data.activeInstallations > data.trackedInstallations || data.activeWindowDays !== 30) return;
+    const asOf = new Date(data.asOf);
+    if (!Number.isFinite(asOf.getTime())) return;
+    const format = new Intl.NumberFormat('en-US');
+    document.querySelector('#tracked-installations').textContent = format.format(data.trackedInstallations);
+    document.querySelector('#active-installations').textContent = format.format(data.activeInstallations);
+    document.querySelector('#installation-stats-updated').textContent = `Updated ${asOf.toLocaleString()}`;
+    section.hidden = false;
+  } catch {
+    // Never substitute APK downloads or sample data for measured installations.
+  }
+}
+
+showInstallationStats();

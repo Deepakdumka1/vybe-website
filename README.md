@@ -48,3 +48,18 @@ There is no database or visitor tracking. If GitHub is unavailable or rate
 limited and no fresh cached result exists, the counter stays hidden.
 A plain static file server can preview the site but will not run this function.
 Run the aggregation checks with `node --test tests/downloads.test.js`.
+
+
+## Optional installation statistics
+
+`/api/installations` accepts consented installation heartbeats and deletions;
+`/api/app-stats` returns only validated aggregate counts. Configure the server-only
+Vercel environment variable `INSTALL_STATS_BACKEND_URL` with the deployed HTTPS
+origin of `Vybe/workers/install-stats` (no path or credentials), then redeploy.
+Until configured, the endpoints return 503 and the website hides these counters.
+Do not replace unavailable statistics with downloads, sample data, or zero.
+
+The app uses opt-in random installation tokens; these counts are not unique
+people or verified currently-installed devices. New app release adoption is
+required. Read `dist/privacy.html` and the Worker README for retention, opt-out,
+rate limiting, and measurement limitations. APK download counts stay separate.
