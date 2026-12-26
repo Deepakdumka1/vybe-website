@@ -82,6 +82,26 @@ async function showInstallationStats() {
     const asOf = new Date(data.asOf);
     if (!Number.isFinite(asOf.getTime())) return;
     const format = new Intl.NumberFormat('en-US');
+    const rows = data.versions.sort((a, b) =>
+      (b.version || '').localeCompare(a.version || '', 'en', { numeric: true })).map(item => {
+      const row = document.createElement('tr');
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = item.version || 'Unreported';
+      row.append(label);
+      for (const value of [item.activeInstallations, item.freshInstalls, item.upgrades, item.unknown]) {
+        row.insertCell().textContent = format.format(value);
+      }
+      return row;
+    });
+    if (!rows.length) {
+      const empty = document.createElement('tr');
+      const cell = empty.insertCell();
+      cell.colSpan = 5;
+      cell.textContent = 'Waiting for the first opted-in report.';
+      rows.push(empty);
+    }
+    document.querySelector('#version-counts').replaceChildren(...rows);
     document.querySelector('#tracked-installations').textContent = format.format(data.trackedInstallations);
     document.querySelector('#active-installations').textContent = format.format(data.activeInstallations);
     document.querySelector('#installation-stats-updated').textContent = `Updated ${asOf.toLocaleString()}`;
@@ -92,3 +112,6 @@ async function showInstallationStats() {
 }
 
 showInstallationStats();
+
+setInterval(() => { if (!document.hidden) showInstallationStats(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) showInstallationStats(); });

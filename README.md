@@ -6,8 +6,8 @@ official `Vybe.apk` release asset.
 
 ## Release updates
 
-The website currently highlights **Vybe 10.6.8 (build 218)**:
-[release notes](https://github.com/Shubham-Loshali/Vybe/releases/tag/v10.6.8).
+Download links follow the [latest release](https://github.com/Shubham-Loshali/Vybe/releases/latest).
+
 
 Keep the APK asset named `Vybe.apk` in the latest public Android release.
 The download button follows that release automatically. Update the version label
@@ -53,10 +53,9 @@ Run the aggregation checks with `node --test tests/downloads.test.js`.
 ## Optional installation statistics
 
 `/api/installations` accepts consented installation heartbeats and deletions;
-`/api/app-stats` returns only validated aggregate counts. Configure the server-only
-Vercel environment variable `INSTALL_STATS_BACKEND_URL` with the deployed HTTPS
-origin of `Vybe/workers/install-stats` (no path or credentials), then redeploy.
-Until configured, the endpoints return 503 and the website hides these counters.
+`/api/app-stats` returns only validated aggregate counts. The default origin is the Vybe update Worker.
+Set INSTALL_STATS_BACKEND_URL to an HTTPS origin only for a separate deployment.
+The table at /#installation-stats refreshes once per minute while visible.
 Do not replace unavailable statistics with downloads, sample data, or zero.
 
 The app uses opt-in random installation tokens; these counts are not unique

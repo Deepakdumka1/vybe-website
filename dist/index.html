@@ -19,7 +19,7 @@
     <nav class="wrap nav" aria-label="Main navigation">
       <a class="brand" href="#main"><img src="assets/vybe.png" alt="" width="35" height="35">Vybe</a>
       <div class="nav-links"><a href="#preview">Preview</a><a href="#install">Install guide</a><a href="https://github.com/Shubham-Loshali/Vybe">GitHub <span aria-hidden="true">↗</span></a></div>
-      <a class="button compact" href="https://github.com/Shubham-Loshali/Vybe/releases/download/v10.6.8/Vybe.apk">Download APK <span class="download-icon" aria-hidden="true">↓</span></a>
+      <a class="button compact" href="https://github.com/Shubham-Loshali/Vybe/releases/latest/download/Vybe.apk">Download APK <span class="download-icon" aria-hidden="true">↓</span></a>
     </nav>
   </header>
   <main id="main">
@@ -29,10 +29,10 @@
         <h1 id="hero-title">Your music.<br><span>Your Vybe.</span></h1>
         <p class="intro">Find your next favorite track, bring over your playlists, and take your music offline.</p>
         <div class="hero-actions">
-          <a class="button primary" href="https://github.com/Shubham-Loshali/Vybe/releases/download/v10.6.8/Vybe.apk">Download APK <span class="download-icon" aria-hidden="true">↓</span></a>
+          <a class="button primary" href="https://github.com/Shubham-Loshali/Vybe/releases/latest/download/Vybe.apk">Download APK <span class="download-icon" aria-hidden="true">↓</span></a>
           <a class="button secondary" href="#preview">Preview the app <span aria-hidden="true">↘</span></a>
         </div>
-        <p class="requirements"><a class="text-link" href="https://github.com/Shubham-Loshali/Vybe/releases/tag/v10.6.8">v10.6.8 · Build 218</a> <span aria-hidden="true">·</span> Android 7.0+</p>
+        <p class="requirements"><a class="text-link" href="https://github.com/Shubham-Loshali/Vybe/releases/latest">Latest release</a> <span aria-hidden="true">·</span> Android 7.0+</p>
         <div class="download-stats" id="download-stats" hidden>
           <p class="download-total" aria-live="polite" aria-atomic="true"><span aria-hidden="true">↓</span> <strong id="download-count"></strong> APK downloads</p>
           <p class="download-note">Across <a href="https://github.com/Shubham-Loshali/Vybe/releases">GitHub releases</a> · Includes updates and repeat downloads.</p>
@@ -52,7 +52,14 @@
         <div><strong id="tracked-installations"></strong><h3>Tracked installations</h3></div>
         <div><strong id="active-installations"></strong><h3>Active in the last 30 days</h3></div>
       </div>
-      <p class="community-note">Only installations that opt in on the tracking-enabled app update are counted. These are installations, not unique people; reinstalling or using another device can count again. Uninstalling does not notify us.</p>
+      <div class="version-scroll" tabindex="0" role="region" aria-label="Android version breakdown">
+        <table class="version-stats">
+          <caption>Android versions</caption>
+          <thead><tr><th scope="col">Version</th><th scope="col">Active · 30 days</th><th scope="col">Fresh installs</th><th scope="col">Updates</th><th scope="col">Unknown type</th></tr></thead>
+          <tbody id="version-counts"></tbody>
+        </table>
+      </div>
+      <p class="community-note">Only opted-in installations count. Activity follows the latest reported version. Fresh installs and updates count once per installation for each release, including devices that later moved on. Older builds leave their version unreported.</p>
       <p class="community-note"><a href="privacy.html">How we count &amp; privacy</a> · <span id="installation-stats-updated"></span></p>
     </section>
     <section id="preview" class="preview-section" aria-labelledby="preview-title">
@@ -87,8 +94,8 @@
         <li><h3>Install and listen</h3><p>Tap Install, then open Vybe and search for a song or import a public Spotify playlist.</p></li>
       </ol>
       <div class="install-actions">
-        <a class="button primary" href="https://github.com/Shubham-Loshali/Vybe/releases/download/v10.6.8/Vybe.apk">Download APK <span class="download-icon" aria-hidden="true">↓</span></a>
-        <a class="text-link" href="https://github.com/Shubham-Loshali/Vybe/releases/tag/v10.6.8">What’s new in v10.6.8</a>
+        <a class="button primary" href="https://github.com/Shubham-Loshali/Vybe/releases/latest/download/Vybe.apk">Download APK <span class="download-icon" aria-hidden="true">↓</span></a>
+        <a class="text-link" href="https://github.com/Shubham-Loshali/Vybe/releases/latest">What’s new</a>
       </div>
     </section>
   </main>
